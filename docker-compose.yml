@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: university_db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: university_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+
+  web:
+    build: ./web
+    container_name: university_django
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    volumes:
+      - ./web:/code
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: university_db
+      DB_USER: user
+      DB_PASSWORD: password
+    depends_on:
+      - db

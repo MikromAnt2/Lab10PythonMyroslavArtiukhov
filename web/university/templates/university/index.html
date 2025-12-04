@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ project_name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .student-info {
+            text-align: center;
+            font-style: italic;
+            color: #2b6cb0;
+            margin-bottom: 30px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        th, td {
+            border: 1px solid #555;
+            padding: 6px 10px;
+            text-align: left;
+        }
+        th {
+            font-weight: bold;
+            background-color: #f0f0f0;
+        }
+        h2 {
+            margin-top: 40px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ project_name }}</h1>
+
+    <div class="student-info">
+        {{ student_fio }}, група {{ student_group }}
+    </div>
+
+    <h2>Таблиця: students</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Прізвище</th>
+            <th>Ім'я</th>
+            <th>По батькові</th>
+            <th>Адреса</th>
+            <th>Телефон</th>
+            <th>Курс</th>
+            <th>Факультет</th>
+            <th>Група</th>
+            <th>Староста</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.student_id }}</td>
+            <td>{{ s.last_name }}</td>
+            <td>{{ s.first_name }}</td>
+            <td>{{ s.patronymic }}</td>
+            <td>{{ s.address }}</td>
+            <td>{{ s.phone }}</td>
+            <td>{{ s.course }}</td>
+            <td>{{ s.faculty }}</td>
+            <td>{{ s.group_name }}</td>
+            <td>{% if s.is_headman %}так{% else %}ні{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h2>Таблиця: subjects</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Годин за семестр</th>
+            <th>Кількість семестрів</th>
+        </tr>
+        {% for sub in subjects %}
+        <tr>
+            <td>{{ sub.subject_id }}</td>
+            <td>{{ sub.name }}</td>
+            <td>{{ sub.hours_per_semester }}</td>
+            <td>{{ sub.semesters_count }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h2>Таблиця: exams</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Дата екзамену</th>
+            <th>Студент</th>
+            <th>Предмет</th>
+            <th>Оцінка</th>
+        </tr>
+        {% for e in exams %}
+        <tr>
+            <td>{{ e.exam_id }}</td>
+            <td>{{ e.exam_date }}</td>
+            <td>{{ e.student.last_name }} {{ e.student.first_name }}</td>
+            <td>{{ e.subject.name }}</td>
+            <td>{{ e.grade }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
